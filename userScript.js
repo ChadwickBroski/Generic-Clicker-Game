@@ -186,87 +186,87 @@ if (uid) {
         const upgrades = [
             {
                 name: "Low-End Mouse",
-                image: "assets/lowEndMouse.png",
+                image: "assets/upgrades/lowEndMouse.png",
                 amount: userData.mouseLevel,
             },
             {
                 name: "Servant",
-                image: "assets/servant.png",
+                image: "assets/upgrades/servant.png",
                 amount: userData.servantLevel,
             },
             {
                 name: "Robot",
-                image: "assets/robot.png",
+                image: "assets/upgrades/robot.png",
                 amount: userData.robotLevel,
             },
             {
                 name: "Team",
-                image: "assets/team.png",
+                image: "assets/upgrades/team.png",
                 amount: userData.teamLevel,
             },
             {
                 name: "Army",
-                image: "assets/army.png",
+                image: "assets/upgrades/army.png",
                 amount: userData.armyLevel,
             },
             {
                 name: "Hacker",
-                image: "assets/hacker.png",
+                image: "assets/upgrades/hacker.png",
                 amount: userData.hackerLevel,
             },
             {
                 name: "Server",
-                image: "assets/server.png",
+                image: "assets/upgrades/server.png",
                 amount: userData.serverLevel,
             },
             {
                 name: "Data Center",
-                image: "assets/dataCenter.png",
+                image: "assets/upgrades/dataCenter.png",
                 amount: userData.dataCenterLevel,
             },
             {
                 name: "Automation Lab",
-                image: "assets/automationLab.png",
+                image: "assets/upgrades/automationLab.png",
                 amount: userData.automationLabLevel,
             },
             {
                 name: "Cloud Region",
-                image: "assets/cloudRegion.png",
+                image: "assets/upgrades/cloudRegion.png",
                 amount: userData.cloudRegionLevel ?? 0,
             },
             {
                 name: "Super Computer",
-                image: "assets/superComputer.png",
+                image: "assets/upgrades/superComputer.png",
                 amount: userData.superComputerLevel ?? 0,
             },
             {
                 name: "Quantum Computer",
-                image: "assets/quantumComputer.png",
+                image: "assets/upgrades/quantumComputer.png",
                 amount: userData.quantumComputerLevel ?? 0,
             },
             {
                 name: "Unemployed",
-                image: "assets/unemployed.png",
+                image: "assets/upgrades/unemployed.png",
                 amount: userData.unemployedLevel ?? 0,
             },
             {
                 name: "Click Angel",
-                image: "assets/clickAngel.png",
+                image: "assets/upgrades/clickAngel.png",
                 amount: userData.clickAngelLevel ?? 0,
             },
             {
                 name: "Click Archangel",
-                image: "assets/clickArchangel.png",
+                image: "assets/upgrades/clickArchangel.png",
                 amount: userData.clickArchangelLevel ?? 0,
             },
             {
                 name: "Click Demigod",
-                image: "assets/clickDemigod.png",
+                image: "assets/upgrades/clickDemigod.png",
                 amount: userData.clickDemigodLevel ?? 0,
             },
             {
                 name: "Click God",
-                image: "assets/clickGod.png",
+                image: "assets/upgrades/clickGod.png",
                 amount: userData.clickGodLevel ?? 0,
             }
         ];

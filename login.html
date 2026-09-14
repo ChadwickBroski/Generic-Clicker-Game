@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="assets/mainLogo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <title>Login | Generic Clicker Game</title>
+  </head>
+  <body>
+    <div class="form-container">
+      <div class="auth-card">
+        <h1>Generic Clicker Game</h1>
+        <p class="auth-subtitle">Sign in to continue your progress.</p>
+
+        <div class="auth-tabs" role="tablist" aria-label="Account access">
+          <button class="auth-tab active" type="button" role="tab" aria-selected="true" aria-controls="login-panel" data-auth-tab="login">Login</button>
+          <button class="auth-tab" type="button" role="tab" aria-selected="false" aria-controls="signup-panel" data-auth-tab="signup">Sign Up</button>
+        </div>
+
+        <form id="login-panel" class="auth-form" role="tabpanel">
+          <label for="login-username">Username</label>
+          <input type="text" id="login-username" name="username" placeholder="Username" autocomplete="username" maxlength="20" required>
+
+          <label for="login-password">Password</label>
+          <div class="password-field">
+            <input type="password" id="login-password" name="password" placeholder="Password" autocomplete="current-password" maxlength="20" required>
+            <button type="button" class="password-toggle" aria-label="Show password" title="Show password" aria-pressed="false"><i class="fa-solid fa-eye"></i></button>
+          </div>
+
+          <p style="color:green; margin: 0;" id="login-auth-message"><i class="fa-solid fa-thumbs-up"></i> Looks good!</p>
+
+          <button class="auth-submit" type="submit">Login</button>
+        </form>
+
+        <form id="signup-panel" class="auth-form" role="tabpanel" hidden>
+          <label for="signup-username">Username</label>
+          <input type="text" id="signup-username" name="username" placeholder="Username" autocomplete="username" maxlength="20" required>
+
+          <label for="signup-password">Password</label>
+          <div class="password-field">
+            <input type="password" id="signup-password" name="password" placeholder="Password" autocomplete="new-password" maxlength="20" required>
+            <button type="button" class="password-toggle" aria-label="Show password" title="Show password" aria-pressed="false"><i class="fa-solid fa-eye"></i></button>
+          </div>
+
+          <label for="signup-password-confirm">Confirm password</label>
+          <div class="password-field">
+            <input type="password" id="signup-password-confirm" name="password-confirm" placeholder="Confirm password" autocomplete="new-password" maxlength="20" required>
+            <button type="button" class="password-toggle" aria-label="Show password" title="Show password" aria-pressed="false"><i class="fa-solid fa-eye"></i></button>
+          </div>
+
+          <p style="color:green; margin: 0;" id="signup-auth-message"><i class="fa-solid fa-thumbs-up"></i> Looks good!</p>
+
+          <button class="auth-submit" type="submit">Create Account</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="loginScript.js" type="module"></script>
+  </body>
+</html>

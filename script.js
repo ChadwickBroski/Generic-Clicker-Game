@@ -130,12 +130,13 @@ function renderLeaderboardName(slotId, name, styleNum, tagNumber) {
 
 // Sign in anonymously — gives every player a unique uid automatically
 await signInAnonymously(auth);
-const uid = auth.currentUser.uid;
+const uid = sessionStorage.getItem("loggedInUserId") ?? auth.currentUser.uid;
 
 // ── Local state ──
 const informer = document.querySelector(".informer");
 let number     = 0;
 let playerName = "Anonymous";
+let playerPassword = "";
 let isNewPlayer = false;
 let nameStyle   = 1; // Default
 let savedPlayerData = null;
@@ -209,6 +210,14 @@ function refreshAchievementsUI() {
   renderAchievementCard("firstPrestige", "firstPrestigeCompleted", unlockedAchievements.includes("firstPrestige"));
 }
 
+function createUsername() {
+  const adjectives = ["Swift", "Brave", "Clever", "Mighty", "Fierce", "Nimble", "Wise", "Bold", "Sly", "Lively"];
+  const nouns = ["Tiger", "Eagle", "Shark", "Panther", "Wolf", "Falcon", "Dragon", "Lion", "Cheetah", "Hawk"];
+  const name = `${adjectives[Math.floor(Math.random() * adjectives.length)]}${nouns[Math.floor(Math.random() * nouns.length)]}${Math.floor(Math.random() * 1000)}`;
+  name = `${name}${Math.floor(Math.random() * 1000)}`;
+  return name;
+}
+
 
 const renderScore = () => {
   document.getElementById("counter").textContent = Math.floor(number).toLocaleString();
@@ -224,18 +233,21 @@ if (playerDoc.exists()) {
   savedPlayerData = data;
   // Convert scoreString BigInt back to number for game logic
   number     = data.scoreString ? Number(BigInt(data.scoreString)) : 0;
-  playerName = data.name      ?? "Anonymous";
+  playerName = data.name      ?? createUsername();
+  playerPassword = data.password ?? "password";
   nameStyle  = getStoredNameStyle(data);
   unlockedAchievements = normalizeAchievementList(data.unlockedAchievements);
 } else {
   // Player has never saved before — flag them as new for First 100 check
   isNewPlayer = true;
+  window.location.href = "login.html";
 }
 
 renderScore();
 updateUnlockedAchievements(number);
 refreshAchievementsUI();
 document.getElementById("playerNameInput").value = playerName;
+document.getElementById("passwordInput").value = playerPassword;
 
 // Highlight the card that matches the player's saved style
 applySelectedCard(nameStyle);
@@ -261,12 +273,12 @@ async function saveNameStyle(styleNum) {
 // ── Save to localStorage (offline) and Firestore (leaderboard) ──
 // merge:true ensures manual tags set in the Firestore console are never overwritten
 async function save() {
-  const uid = auth.currentUser.uid;
   const savedScore = Math.floor(number);
   localStorage.setItem("value", savedScore);
 
   const dataToSave = {
     name: playerName,
+    password: playerPassword,
     scoreString: BigInt(savedScore).toString(),  // Store as string BigInt
     autoClickerUnlocked,
     mouseLevel,
@@ -521,6 +533,35 @@ document.getElementById("saveNameBtn").addEventListener("click", () => {
     localStorage.setItem("playerName", playerName);
     save();
   }
+});
+// ── Password — saved to localStorage and Firestore ──
+document.getElementById("savePasswordBtn").addEventListener("click", () => {
+  const passwordInput = document.getElementById("passwordInput").value.trim();
+  if (passwordInput) {
+    playerPassword = passwordInput;
+    localStorage.setItem("playerPassword", playerPassword);
+    save();
+  }
+});
+
+document.getElementById("togglePasswordBtn").addEventListener("click", (event) => {
+  const passwordInput = document.getElementById("passwordInput");
+  const icon = event.currentTarget.querySelector("i");
+  const isVisible = passwordInput.type === "text";
+
+  passwordInput.type = isVisible ? "password" : "text";
+  event.currentTarget.setAttribute("aria-label", isVisible ? "Show password" : "Hide password");
+  event.currentTarget.setAttribute("title", isVisible ? "Show password" : "Hide password");
+  event.currentTarget.setAttribute("aria-pressed", String(!isVisible));
+  icon.classList.toggle("fa-eye", isVisible);
+  icon.classList.toggle("fa-eye-slash", !isVisible);
+});
+
+// Logout button — clears localStorage and reloads the page
+document.getElementById("logoutBtn").addEventListener("click", (event) => {
+  localStorage.clear();
+  sessionStorage.clear();
+  window.location.href = "login.html";
 });
 
 const onClick = (id, handler) => {
@@ -903,6 +944,7 @@ function unlockAutoClickerUpgrades() {
 
   setScore(score - AUTOCLICKER_UNLOCK_COST);
   autoClickerUnlocked = true;
+  void save();
   updateAutoClickerButtons();
   showInformer("autoclickerInformer");
   refreshAutoClickerUi();

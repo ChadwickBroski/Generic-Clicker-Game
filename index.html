@@ -663,6 +663,23 @@
           >
           <button type="button" class="button reset-btn" id="saveNameBtn" style="--button-color:green;--button-bg:#f0fff0;"><i class="fa-solid fa-pencil"></i>Save name</button>
         </div>
+        <h3><i class="fa-solid fa-lock"></i> Password</h3>
+        <div class="reset-row">
+          <div class="password-field">
+            <input
+              type="password"
+              id="passwordInput"
+              placeholder="Enter your password"
+              maxlength="20"
+              style="font-family:'Nunito',sans-serif; font-size:16px; padding:8px 12px; border:2px solid black; border-radius:8px; width:100%; outline:none;"
+            >
+            <button type="button" class="password-toggle" id="togglePasswordBtn" aria-label="Show password" title="Show password" aria-pressed="false"><i class="fa-solid fa-eye"></i></button>
+          </div>
+          <button type="button" class="button reset-btn" id="savePasswordBtn" style="--button-color:green;--button-bg:#f0fff0;"><i class="fa-solid fa-lock"></i>Save password</button>
+        </div>
+        <h3><i class="fa-solid fa-user"></i> Account</h3>
+        <br>
+        <button type="button" class="button reset-btn" id="logoutBtn"><i class="fa-solid fa-sign-out-alt"></i>Log Out</button>
         <h3><i class="fa-solid fa-arrows-rotate"></i> RESET PROGRESS</h3>
         <div class="reset-row">
           <p class="reset-desc">Reset button erases all of your progress. This cannot be undone.</p>
@@ -742,7 +759,7 @@
       <p class="informer"><i class="fa-solid fa-circle-info"></i>Progress saved!</p>
     </div>
 
-    <p class="auto-save" style="white-space: nowrap;position:absolute;top:93%;left:50%;transform:translateX(-50%);">© 2026 Generic Clicker Game 5.0.3<code class="new" id="updatesBtn">NEW</code>&bull; Made by <a href="chadwickbroski.github.io" style="color:#002CF2;">ChadwickBroski</a>. &bull; <i class="fa-brands fa-github"></i> Hosted on GITHUB</p>
+    <p class="auto-save" style="white-space: nowrap;position:absolute;top:93%;left:50%;transform:translateX(-50%);">© 2026 Generic Clicker Game 5.1.0<code class="new" id="updatesBtn">NEW</code>&bull; Made by <a href="chadwickbroski.github.io" style="color:#002CF2;">ChadwickBroski</a>. &bull; <i class="fa-brands fa-github"></i> Hosted on GITHUB</p>
 
     <!-- type="module" is required for Firebase imports to work -->
     <script type="module" src="script.js"></script>

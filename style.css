@@ -2,6 +2,7 @@
 
 body {
   background-color: white;
+  font-family: "Nunito", sans-serif;
 }
 
 h1 {
@@ -232,6 +233,36 @@ h3 {
   padding: 9px 18px;
   --button-color: #c0392b;
   --button-bg: #fff0f0;
+}
+
+.password-field {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.password-field input {
+  box-sizing: border-box;
+  padding-left: 40px !important;
+  margin: 0;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  left: 8px;
+  transform: translateY(-50%);
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  color: #333;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.password-toggle:hover {
+  color: blue;
 }
 
 .hidden {
@@ -831,6 +862,148 @@ h3 {
   margin: 4px 0;
   font-size: 30px;
 }
+
+.form-container {
+  display: flex;
+  justify-content: center; /* Centers horizontally */
+  align-items: center;     /* Centers vertically */
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 24px;
+}
+
+form {
+  background-color: white;
+  align-items: center;
+  text-align: center;
+  padding: 40px;
+  border-radius: 24px;
+  width: 100%;
+  max-width: 400px;
+  border: 2px solid black;
+  box-shadow: 5px 5px 0 0 black;
+}
+
+form h1 {
+  position: static;
+  transform: none;
+  margin: 0 0 20px;
+}
+
+.auth-card {
+  box-sizing: border-box;
+  width: min(100%, 690px);
+  background-color: white;
+  margin: 0 auto;
+  padding: 40px;
+  border: 2px solid black;
+  border-radius: 24px;
+  box-shadow: 5px 5px 0 0 black;
+  text-align: center;
+}
+
+.auth-card h1 {
+  position: static;
+  transform: none;
+  margin: 0;
+}
+
+.auth-subtitle {
+  margin: 8px 0 24px;
+  color: #777;
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.auth-tab,
+.auth-submit {
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-tab {
+  padding: 10px;
+  color: #777;
+  background-color: white;
+  border: 2px solid #777;
+  border-radius: 24px;
+  transition: 0.3s ease;
+}
+
+.auth-tab.active {
+  color: white;
+  background-color: black;
+  border-color: black;
+}
+
+.auth-form {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: auto;
+  max-width: none;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  text-align: left;
+}
+
+.auth-form label {
+  margin-top: 8px;
+}
+
+.auth-form input {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 0 4px;
+}
+
+.auth-form[hidden] {
+  display: none;
+}
+
+.auth-submit {
+  margin-top: 16px;
+  padding: 12px 55px;
+  color: black;
+  background-color: white;
+  border: 2px solid black;
+  border-radius: 24px;
+  border: 2px solid black;
+  box-shadow: 3px 3px 0 0 black;
+  transition: 0.3s ease;
+}
+
+.auth-submit:hover {
+  box-shadow: 2px 2px 0 0 black;
+}
+
+.auth-tab:hover {
+  transform: translateY(-1px);
+}
+
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 28px 20px;
+  }
+}
+
+input[type="text"], input[type="password"], input[type="email"] {
+  font-family: inherit; /* Inherits the font from the parent/body element */
+  padding: 15px;
+  margin: 10px 0;
+  border: 1px solid black;
+  box-shadow: 1px 2px 0 0 black;
+  border-radius: 24px;
+}
+
 
 .click-animation {
     position: absolute;
